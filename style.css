@@ -1,0 +1,192 @@
+:root {
+  --btn-size: 80px;
+  --gap:      12px;
+  --btn-fn:   #a5a5a5;
+  --btn-op:   #ff9f0a;
+  --btn-num:  #333333;
+}
+
+html, body {
+  height: 100%;
+  background: #000;
+}
+
+body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-family: -apple-system, 'Helvetica Neue', sans-serif;
+  padding: 20px 0 30px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 420px;
+  padding: 0 20px;
+  animation: appear .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* STATUS BAR */
+.statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 4px 16px;
+  color: rgba(255,255,255,.9);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.3px;
+}
+.sb-right { display: flex; gap: 5px; align-items: center; }
+.batt { display: inline-flex; align-items: center; gap: 2px; }
+.batt-body {
+  width: 24px; height: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 2.5px;
+  position: relative;
+  overflow: hidden;
+}
+.batt-body::after {
+  content: '';
+  position: absolute;
+  inset: 1.5px; right: 3px;
+  background: currentColor;
+  border-radius: 1px;
+}
+.batt-tip {
+  width: 3px; height: 6px;
+  background: currentColor;
+  border-radius: 0 1px 1px 0;
+  opacity: .6;
+}
+
+/* DISPLAY */
+.display {
+  text-align: right;
+  padding: 0 6px 18px;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.display-expr {
+  font-size: 20px;
+  color: rgba(255,255,255,.4);
+  min-height: 26px;
+  word-break: break-all;
+}
+.display-result {
+  font-size: 86px;
+  font-weight: 300;
+  color: #fff;
+  letter-spacing: -5px;
+  line-height: 1;
+  word-break: break-all;
+  transition: font-size 0.15s;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, var(--btn-size));
+  grid-template-rows: repeat(5, var(--btn-size));
+  gap: var(--gap);
+  justify-content: center;
+}
+
+/* BUTTONS */
+.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 50%;
+  font-family: inherit;
+  font-size: 34px;
+  font-weight: 400;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--btn-size);
+  height: var(--btn-size);
+  position: relative;
+  overflow: hidden;
+  transition: filter .1s, transform .08s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255,255,255,0);
+  transition: background .1s;
+}
+.btn:active::after { background: rgba(255,255,255,.22); }
+.btn:active        { transform: scale(0.91); }
+
+.btn-fn  { background: var(--btn-fn); color: #000; font-size: 30px; }
+.btn-op  { background: var(--btn-op); }
+.btn-num { background: var(--btn-num); }
+
+.btn-zero {
+  grid-column: span 2;
+  width: calc(var(--btn-size) * 2 + var(--gap));
+  border-radius: 40px;
+  justify-content: flex-start;
+  padding-left: 30px;
+}
+
+.btn-op.active {
+  background: #fff;
+  color: var(--btn-op);
+}
+
+@media (hover: hover) {
+  .btn-op:hover  { box-shadow: 0 0 20px rgba(255,159,10,.55); }
+  .btn-num:hover { filter: brightness(1.25); }
+  .btn-fn:hover  { filter: brightness(1.1); }
+}
+
+/* STAGGER */
+.btn { animation: popIn .4s both; }
+.btn:nth-child(1)  { animation-delay: .05s }
+.btn:nth-child(2)  { animation-delay: .08s }
+.btn:nth-child(3)  { animation-delay: .11s }
+.btn:nth-child(4)  { animation-delay: .14s }
+.btn:nth-child(5)  { animation-delay: .17s }
+.btn:nth-child(6)  { animation-delay: .20s }
+.btn:nth-child(7)  { animation-delay: .23s }
+.btn:nth-child(8)  { animation-delay: .26s }
+.btn:nth-child(9)  { animation-delay: .29s }
+.btn:nth-child(10) { animation-delay: .32s }
+.btn:nth-child(11) { animation-delay: .35s }
+.btn:nth-child(12) { animation-delay: .38s }
+.btn:nth-child(13) { animation-delay: .41s }
+.btn:nth-child(14) { animation-delay: .44s }
+.btn:nth-child(15) { animation-delay: .47s }
+.btn:nth-child(16) { animation-delay: .50s }
+.btn:nth-child(17) { animation-delay: .53s }
+.btn:nth-child(18) { animation-delay: .56s }
+.btn:nth-child(19) { animation-delay: .59s }
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(.5); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 380px) {
+  :root { --btn-size: 70px; --gap: 10px; }
+  .display-result { font-size: 72px; }
+}
+@media (min-width: 480px) {
+  :root { --btn-size: 90px; --gap: 14px; }
+  .display-result { font-size: 96px; }
+}
